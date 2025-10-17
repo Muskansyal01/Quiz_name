@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simple Quiz</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #f0f4f8, #d9e2ec);
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+      color: #333;
+    }
+
+    h1 {
+      color: #2c3e50;
+      margin-bottom: 30px;
+    }
+
+    #quiz h3 {
+      font-size: 1.2em;
+      margin-bottom: 15px;
+    }
+
+    .quiz-btn {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background-color 0.3s ease;
+    }
+
+    .quiz-btn:hover {
+      background-color: #2980b9;
+    }
+
+    .correct {
+      background-color: #2ecc71 !important;
+    }
+
+    .incorrect {
+      background-color: #e74c3c !important;
+    }
+
+    #result {
+      font-size: 1.2em;
+      font-weight: bold;
+      margin-top: 20px;
+      color: #27ae60;
+    }
+
+    #quiz {
+      background-color: #ffffff;
+      border-radius: 10px;
+      padding: 20px;
+      max-width: 400px;
+      margin: 0 auto;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <h1>Quiz Game</h1>
+  <div id="quiz"></div>
+  <p id="result"></p>
+  <button onclick="startQuiz()">Start Quiz</button>
+
+  <script>
+    const questions = [
+      { q: "What is the capital of France?", options: ["Paris", "London", "Rome", "Berlin"], ans: "Paris" },
+      { q: "What does JS stand for?", options: ["Java Style", "JavaScript", "Just Script", "JScript"], ans: "JavaScript" },
+      { q: "Which symbol is used for comments in JavaScript?", options: ["!-- comment --", "// comment", "** comment **", "# comment"], ans: "// comment" },
+      { q: "Which company developed JavaScript?", options: ["Microsoft", "Sun Microsystems", "Netscape", "IBM"], ans: "Netscape" },
+      { q: "Which keyword is used to declare a variable in JavaScript?", options: ["var", "let", "const", "All of the above"], ans: "All of the above" },
+      { q: "HTML stands for?", options: ["Hypertext Machine language", "HyperText Markup Language", "Hypertint Mark Language", "HyperText More Lang"], ans: "HyperText Markup Language" }
+    ];
+
+    let index = 0, score = 0;
+
+    function startQuiz() {
+      index = 0;
+      score = 0;
+      document.getElementById("result").textContent = "";
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      if (index >= questions.length) {
+        document.getElementById("quiz").innerHTML = "";
+        document.getElementById("result").textContent =
+          "Quiz Over! You scored " + score + " out of " + questions.length;
+        return;
+      }
+
+      const q = questions[index];
+      let html = `<h2>${q.q}</h2>`;
+      q.options.forEach(opt => {
+        html += `<button class="quiz-btn" data-answer="${q.ans}" onclick="checkAnswer(this)">${opt}</button><br>`;
+      });
+      document.getElementById("quiz").innerHTML = html;
+    }
+
+    function checkAnswer(button) {
+      const selected = button.textContent;
+      const correct = button.getAttribute("data-answer");
+      const buttons = document.querySelectorAll(".quiz-btn");
+      buttons.forEach(btn => btn.disabled = true);
+
+      if (selected === correct) {
+        button.classList.add("correct");
+        score++;
+      } else {
+        button.classList.add("incorrect");
+        buttons.forEach(btn => {
+          if (btn.textContent === correct) {
+            btn.classList.add("correct");
+          }
+        });
+      }
+
+      setTimeout(() => {
+        index++;
+        loadQuestion();
+      }, 5000);
+    }
+  </script>
+</body>
+</html>
